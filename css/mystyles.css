@@ -1,0 +1,13 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: rgba(5, 41, 21, 0.518);
+}
+h1, h2, h3, h4, h5, h6, p{
+    font-family: Arial, Helvetica, sans-serif;
+}
+a{
+    font-family: Arial, Helvetica, sans-serif;
+}
+.arialfont{
+    font-family: Arial, Helvetica, sans-serif; !important;
+}

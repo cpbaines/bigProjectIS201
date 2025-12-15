@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn More About Giraffes</title>
+    <link rel="stylesheet" href="scratchstyles.css">
+
+
+</head>
+
+<body>
+
+    <div class="hero-block">
+        <a class="home-link" href="index.html">Home</a>
+        <h1 class="hero-title">Learn More About Giraffes</h1>
+    </div>
+
+    <div class="nav-links">
+    <a href="#Youtube" class="home-link"/>YouTube</a>
+    <a href="#Tableau" class="home-link"/>Tableau</a>
+    <a href="#Game" class="home-link"/>Giraffe Game</a>
+    <a href="#Facts" class="home-link"/>Giraffe Facts</a>
+    <a href="#Photo" class="home-link"/>Giraffe Photo</a>
+    </div>
+
+
+    <a name="Youtube"></a>
+    <div class="content">
+
+        <h1>YouTube</h1>
+        <iframe 
+            width="560" 
+            height="315"
+            src="https://www.youtube.com/embed/nPrWo5pEvyk"
+            title="YouTube video player"
+            allowfullscreen>
+        </iframe>
+
+        <a name="Tableau"></a>
+        <h1>Tableau</h1>
+        <div class="tableauPlaceholder" id="viz1765220199347" style="position: relative;">
+            <noscript>
+                <a href="#">
+                    <img 
+                        alt="Dashboard 1"
+                        src="https://public.tableau.com/static/images/As/Assignment2_16267092088400/Dashboard1/1_rss.png"
+                        style="border: none;" />
+                </a>
+            </noscript>
+
+            <object class="tableauViz" style="display:none;">
+                <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+                <param name="embed_code_version" value="3" />
+                <param name="name" value="Assignment2_16267092088400/Dashboard1" />
+                <param name="tabs" value="no" />
+                <param name="toolbar" value="yes" />
+                <param name="language" value="en-US" />
+            </object>
+        </div>
+
+        <a name="Game"></a>
+        <h1>Giraffe Game</h1>
+        <iframe 
+            src="game.html" 
+            width="1000" 
+            height="1000" 
+            frameborder="0">
+        </iframe>
+
+        <a name="Facts"></a>
+       <h1>Giraffe Facts</h1>
+
+<!-- ORDERED LIST WITH UNORDERED LIST INSIDE -->
+<ol>
+    <li>
+        Basic Giraffe Facts
+        <ul>
+            <li>Giraffes are the tallest land animals</li>
+            <li>They have very long necks</li>
+            <li>Their tongues are purple</li>
+        </ul>
+    </li>
+    <li>
+        More Giraffe Facts
+        <ul>
+            <li>They only need 5-30 minutes of sleep per day</li>
+            <li>They have spots unique to each giraffe</li>
+            <li>They can run up to 35 miles per hour</li>
+        </ul>
+    </li>
+</ol>
+
+<a name="Photo"></a>
+        <h1>Giraffe Photo</h1>
+        <img 
+            src="https://www.animalspot.net/wp-content/uploads/2017/03/Reticulated-Giraffe-Mother-and-Baby.jpg"
+            alt="Giraffe mother and baby">
+
+    </div>
+
+    <script type="text/javascript">
+        var divElement = document.getElementById('viz1765220199347');
+        var vizElement = divElement.getElementsByTagName('object')[0];
+        vizElement.style.width = '100%';
+        vizElement.style.height = '700px';
+
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    </script>
+
+</body>
+</html>

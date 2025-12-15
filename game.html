@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Giraffe Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+    }
+    canvas {
+      background: #cceeff;
+      display: block;
+      margin: 20px auto;
+      border: 2px solid #333;
+    }
+    #panel {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div id="panel">
+  <h1>🦒 Giraffe Game</h1>
+  <p id="instructions">
+    <strong>Instructions:</strong><br>
+    Use the <strong>left</strong> and <strong>right</strong> arrow keys to move the giraffe.<br>
+    Catch the falling leaves 🌿 to earn points.<br>
+    Each level gets faster.<br>
+    You must reach the required score to pass the level.<br>
+    If you fail a level, the game restarts at Level 1.
+  </p>
+  <p id="status"></p>
+  <button id="startBtn">Start Game</button>
+</div>
+
+<canvas id="game" width="500" height="400"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const startBtn = document.getElementById("startBtn");
+const statusText = document.getElementById("status");
+
+let level = 1;
+let score = 0;
+let targetScore = 5;
+let gameRunning = false;
+
+const giraffe = {
+  x: 220,
+  y: 340,
+  width: 60,
+  height: 60,
+  speed: 6
+};
+
+let leaf = {};
+
+function resetLeaf() {
+  leaf = {
+    x: Math.random() * 460,
+    y: 0,
+    size: 20,
+    speed: 2 + level
+  };
+}
+
+function drawGiraffe() {
+  // Body
+  ctx.fillStyle = "#f4a460";
+  ctx.fillRect(giraffe.x + 15, giraffe.y + 20, 30, 30);
+
+  // Neck
+  ctx.fillRect(giraffe.x + 25, giraffe.y, 10, 25);
+
+  // Head
+  ctx.fillRect(giraffe.x + 20, giraffe.y - 15, 20, 15);
+
+  // Legs
+  ctx.fillRect(giraffe.x + 18, giraffe.y + 50, 6, 10);
+  ctx.fillRect(giraffe.x + 36, giraffe.y + 50, 6, 10);
+
+  // Spots
+  ctx.fillStyle = "#8b5a2b";
+  ctx.beginPath(); ctx.arc(giraffe.x + 25, giraffe.y + 35, 3, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(giraffe.x + 35, giraffe.y + 30, 3, 0, Math.PI*2); ctx.fill();
+}
+
+function drawLeaf() {
+  ctx.fillStyle = "green";
+  ctx.beginPath();
+  ctx.moveTo(leaf.x, leaf.y);
+  ctx.quadraticCurveTo(leaf.x + 15, leaf.y - 10, leaf.x + 30, leaf.y);
+  ctx.quadraticCurveTo(leaf.x + 15, leaf.y + 20, leaf.x, leaf.y);
+  ctx.fill();
+
+  // Stem
+  ctx.strokeStyle = "darkgreen";
+  ctx.beginPath();
+  ctx.moveTo(leaf.x + 15, leaf.y + 5);
+  ctx.lineTo(leaf.x + 15, leaf.y + 20);
+  ctx.stroke();
+}
+
+function update() {
+  if (!gameRunning) return;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  leaf.y += leaf.speed;
+
+  // Collision detection
+  if (
+    leaf.y + leaf.size > giraffe.y &&
+    leaf.x > giraffe.x &&
+    leaf.x < giraffe.x + giraffe.width
+  ) {
+    score++;
+    resetLeaf();
+  }
+
+  // Missed leaf
+  if (leaf.y > canvas.height) {
+    endRound(false);
+    return;
+  }
+
+  drawGiraffe();
+  drawLeaf();
+
+  ctx.fillStyle = "black";
+  ctx.fillText(`Level: ${level}  Score: ${score}`, 10, 20);
+
+  if (score >= targetScore) {
+    endRound(true);
+  }
+
+  requestAnimationFrame(update);
+}
+
+function endRound(passed) {
+  gameRunning = false;
+
+  if (passed) {
+    statusText.innerHTML = `✅ Level ${level} complete!<br>Score: ${score}`;
+    level++;
+
+    if (level > 5) {
+      statusText.innerHTML = "🎉 You win the game!";
+      startBtn.textContent = "Play Again";
+      level = 1;
+    }
+  } else {
+    statusText.innerHTML = `❌ You failed Level ${level}.<br>Final Score: ${score}<br>Game restarting...`;
+    level = 1;
+  }
+
+  startBtn.style.display = "inline-block";
+}
+
+function startLevel() {
+  score = 0;
+  targetScore = level * 5;
+  giraffe.x = 220;
+  resetLeaf();
+  statusText.textContent = `Level ${level} – Get ${targetScore} points!`;
+  startBtn.style.display = "none";
+  gameRunning = true;
+  update();
+}
+
+startBtn.addEventListener("click", startLevel);
+
+// Keyboard controls
+document.addEventListener("keydown", e => {
+  if (!gameRunning) return;
+  if (e.key === "ArrowLeft" && giraffe.x > 0) giraffe.x -= giraffe.speed;
+  if (e.key === "ArrowRight" && giraffe.x < canvas.width - giraffe.width)
+    giraffe.x += giraffe.speed;
+});
+</script>
+
+</body>
+</html>
